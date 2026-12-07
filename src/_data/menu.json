@@ -3,7 +3,7 @@
   "updated": "2026-11",
   "leadEn": "A table charge and one drink per person are required. All prices include tax. The menu is the same at both shops, Shibuya and Shimokitazawa.",
   "lead": "チャージ（入場料）と、1ドリンクのご注文をお願いしています。価格はすべて税込です。渋谷・下北沢の両店舗共通のメニューです。",
-  "photo": { "file": "shimokita-cheesecake-latte", "alt": "チーズケーキとアイスラテ、回るレコード" },
+  "photo": { "file": "shibuya-baumkuchen-table", "alt": "緑のソファ席のテーブルに置かれたレココバームクーヘン" },
   "categories": [
     {
       "id": "drink", "name": "ドリンク", "en": "Drinks",
@@ -31,12 +31,12 @@
     },
     {
       "id": "dessert", "name": "デザート", "en": "Desserts",
-      "photo": { "file": "shimokita-cheesecake", "alt": "チーズケーキのプレート" },
+      "_説明": "items に photo を書くと、写真付きのカードで並ぶ。そのときカテゴリの photo は出さない",
       "items": [
-        { "name": "レココバームクーヘン", "en": "RECOCO Baumkuchen", "price": 660 },
-        { "name": "シナモンチーズケーキ", "en": "Cinnamon cheesecake", "price": 800 },
-        { "name": "アールグレイタルト", "en": "Earl Grey tart", "price": 800 },
-        { "name": "アフォガード", "en": "Affogato", "price": 770 }
+        { "name": "レココバームクーヘン", "en": "RECOCO Baumkuchen", "price": 660, "photo": { "file": "shibuya-baumkuchen", "alt": "レコードのラベルをのせたチョコ味のバームクーヘン" } },
+        { "name": "シナモンチーズケーキ", "en": "Cinnamon cheesecake", "price": 800, "photo": { "file": "shibuya-cheesecake", "alt": "緑のラインのお皿にのったチーズケーキ" } },
+        { "name": "アールグレイタルト", "en": "Earl Grey tart", "price": 800, "photo": { "file": "shibuya-earl-grey-tart", "alt": "オレンジをのせたアールグレイタルト" } },
+        { "name": "アフォガード", "en": "Affogato", "price": 770, "photo": { "file": "shibuya-affogato", "alt": "バニラアイスにエスプレッソを注ぐアフォガード" } }
       ]
     },
     {

@@ -479,6 +479,13 @@ function menuItem(menu, name) {
   throw new Error(`トップのメニュー抜粋「${name}」が menu.json に見つかりません（品名を同じ文字で書いてください）`);
 }
 
+// 品ごとに写真があるカテゴリ（デザートなど）は、写真・品名・価格のカードで並べる。写真のない品は写真の枠を出さない
+function menuCards(items) {
+  return `<ul class="menu-items menu-cards">
+      ${items.map((it) => `<li>${it.photo ? img(it.photo, '(max-width: 760px) calc(50vw - 30px), 300px', { cls: 'item-photo' }) : ''}<span class="nm"><b>${esc(it.name)}</b><span class="en" lang="en">${esc(it.en)}</span></span><span class="pr" lang="en">${yen(it.price)}</span></li>`).join('\n      ')}
+    </ul>`;
+}
+
 function menuParts(menu) {
   return {
     photo: img(menu.photo, '(max-width: 760px) calc(100vw - 40px), 320px', { lazy: false, cls: 'menu-hero' }),
@@ -488,11 +495,11 @@ function menuParts(menu) {
       <p class="en" lang="en">${esc(c.en)}</p>
       <h2 id="${esc(c.id)}-h">${esc(c.name)}</h2>
       ${c.note ? `<p class="note">${esc(c.note)}${c.noteEn ? `<span class="en" lang="en">${esc(c.noteEn)}</span>` : ''}</p>` : ''}
-      ${c.photo ? img(c.photo, '280px', { cls: 'cat-photo' }) : ''}
+      ${c.photo && !c.items.some((it) => it.photo) ? img(c.photo, '280px', { cls: 'cat-photo' }) : ''}
     </div>
-    <ul class="menu-items">
+    ${c.items.some((it) => it.photo) ? menuCards(c.items) : `<ul class="menu-items">
       ${c.items.map((it) => `<li><span class="nm"><b>${esc(it.name)}</b><span class="en" lang="en">${esc(it.en)}</span></span><span class="pr" lang="en">${yen(it.price)}</span></li>`).join('\n      ')}
-    </ul>
+    </ul>`}
   </section>`).join('\n\n  ')
   };
 }
