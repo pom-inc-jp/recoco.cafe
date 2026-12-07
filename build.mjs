@@ -495,7 +495,7 @@ function menuParts(menu) {
       <p class="en" lang="en">${esc(c.en)}</p>
       <h2 id="${esc(c.id)}-h">${esc(c.name)}</h2>
       ${c.note ? `<p class="note">${esc(c.note)}${c.noteEn ? `<span class="en" lang="en">${esc(c.noteEn)}</span>` : ''}</p>` : ''}
-      ${c.photo ? img(c.photo, '280px', { cls: 'cat-photo' }) : ''}
+      ${c.photo && !c.items.some((it) => it.photo) ? img(c.photo, '280px', { cls: 'cat-photo' }) : ''}
     </div>
     ${c.items.some((it) => it.photo) ? menuCards(c.items) : `<ul class="menu-items">
       ${c.items.map((it) => `<li><span class="nm"><b>${esc(it.name)}</b><span class="en" lang="en">${esc(it.en)}</span></span><span class="pr" lang="en">${yen(it.price)}</span></li>`).join('\n      ')}

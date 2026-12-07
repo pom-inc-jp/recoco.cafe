@@ -3,7 +3,7 @@
   "updated": "2026-11",
   "leadEn": "A table charge and one drink per person are required. All prices include tax. The menu is the same at both shops, Shibuya and Shimokitazawa.",
   "lead": "チャージ（入場料）と、1ドリンクのご注文をお願いしています。価格はすべて税込です。渋谷・下北沢の両店舗共通のメニューです。",
-  "photo": { "file": "shibuya-tart-record", "alt": "レコードプレーヤーとヘッドホンの横に置かれたアールグレイタルト" },
+  "photo": { "file": "shibuya-baumkuchen-table", "alt": "緑のソファ席のテーブルに置かれたレココバームクーヘン" },
   "categories": [
     {
       "id": "drink", "name": "ドリンク", "en": "Drinks",
@@ -31,7 +31,7 @@
     },
     {
       "id": "dessert", "name": "デザート", "en": "Desserts",
-      "_説明": "items に photo を書くと、写真付きのカードで並ぶ（カテゴリの写真の代わり）",
+      "_説明": "items に photo を書くと、写真付きのカードで並ぶ。そのときカテゴリの photo は出さない",
       "items": [
         { "name": "レココバームクーヘン", "en": "RECOCO Baumkuchen", "price": 660, "photo": { "file": "shibuya-baumkuchen", "alt": "レコードのラベルをのせたチョコ味のバームクーヘン" } },
         { "name": "シナモンチーズケーキ", "en": "Cinnamon cheesecake", "price": 800, "photo": { "file": "shibuya-cheesecake", "alt": "緑のラインのお皿にのったチーズケーキ" } },
