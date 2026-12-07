@@ -8,16 +8,15 @@
 
 | 項目 | 状態 |
 | --- | --- |
-| 本番 | 2026年11月に WordPress から切り替えて公開中。ただし変数 `RECOCO_LIVE` はまだ true ではなく、マージのたびに Run workflow（mode: deploy）で手動反映している |
+| 本番 | 2026年11月に WordPress から切り替えて公開中。`RECOCO_LIVE` が true（2026-12-07 から）で、`main` に入るたび、と毎日 3:20（日本時間）に反映 |
 | 公開のしくみ | site-tools の共通ワークフロー（`deploy-static.yml@v1`）。接続情報は組織の Secrets |
 | 残すもの | `recoco_movie_app/` など `_movie_app` で終わるフォルダ、`movie/`・`movie_app/`、mp4 の入ったフォルダ、`.well-known/`、`wp-content/uploads/`、`google*.html`・`BingSiteAuth.xml`、`.user.ini` |
 | ページ | トップ・`/menu/`（日英）・`/news/`・`/shooting/`・`/gallery/`・`/voice/`・`/en/` |
-| お知らせ | 51件（2026-11-26「RECOCO渋谷 12月1日（火）短縮営業のお知らせ」（社内研修のため11:00-18:00。日英。カレンダーは受け取ったPDFを画像にして白い余白だけを切った `src/assets/img/news/20261126-shibuya-dec1-calendar.webp`、PC 330px・スマホ 260px）。ほかに、最新は 2026-11-21「RECOCO下北沢 年末年始休業のお知らせ」（カレンダーは `src/assets/img/news/20261121-shimokita-calendar.webp`、受け取った画像の左端の白い線だけを切ったもの。PC 330px・スマホ 260px）と 2026-11-26「RECOCO渋谷 年末年始休業のお知らせ」（カレンダーは `src/assets/img/news/20261126-shibuya-calendar.webp`、受け取ったスクリーンショットの端の黒い縁だけを切ったもの。PC 330px・スマホ 260px）。どちらも日英、休業明け以降も残す。11-20 に出した渋谷の同じお知らせ（12/1 の短縮営業の一文入り）は依頼者の指示で削除した）。`/news.json` を公開し、announce 以外を pom-inc.co.jp が取り込む（`newsSources` 追加済み） |
+| お知らせ | 50件（最新は 2026-12-07「RECOCO渋谷・下北沢 年末年始休業のお知らせ」（id `2026winter`。渋谷・下北沢で別々だった2件を1件にまとめた。旧 URL `/news/2026winter-shimokita/`・`/news/20261126-shibuya-new-year-holiday/` は削除。カレンダーは `src/assets/img/news/20261121-shimokita-calendar.webp`、PC 330px・スマホ 260px。日英、休業明け以降も残す）。ほかに 2026-11-26「RECOCO渋谷 12月1日（火）短縮営業のお知らせ」（カレンダーは `src/assets/img/news/20261126-shibuya-dec1-calendar.webp`）。`src/assets/img/news/20261126-shibuya-calendar.webp` は使っていない。`/news.json` を公開し、announce 以外を pom-inc.co.jp が取り込む（`newsSources` 追加済み） |
 | 計測 | GTM `GTM-5FQ27XG8`（旧サイトの Site Kit と同じコンテナ）。`link_click`・`click_cta` を dataLayer に送る |
 
 ## やりかけ・次にやること
 
-- [ ] `RECOCO_LIVE` を true にする（Settings → Secrets and variables → Actions → Variables）。true でないと、毎日の書き出し（お知らせの「NEW」を外す）が本番に反映されず、マージのたびに手動反映が必要
 - [ ] Search Console でサイトマップ `https://recoco.cafe/sitemap.xml` を送信する（済んでいたらこの行を消す）
 - [ ] ソニー公式グッズ（2026-05）・FREAK’S STORE（2025-09）のお知らせは日が分からず月だけ。分かったら news.json の `date` を日まで書く（コラボのカードの日付も自動で変わる）
 - [ ] 渋谷店の個室の写真ができたら、`stores` の `privateRoom.photo` に書く
