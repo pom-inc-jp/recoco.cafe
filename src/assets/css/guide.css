@@ -213,3 +213,5 @@ html{scroll-behavior:smooth;scroll-padding-top:28px}
 .gd .more b{font-size:clamp(10px,2.95vw,12px)}
 @media(max-width:760px){.gd .refs{margin-top:-12px}.gd .refs span{display:block}.recoco .gd .stories .identity{font-size:11px}.gd .more{margin:26px 0}.gd .more img{height:22vw}.gd .more span{line-height:1.75}}
 @media(min-width:761px) and (max-width:850px){.recoco .gd .jump a{font-size:12px}}
+
+.recoco .gd{display:flow-root}

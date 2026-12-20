@@ -11,7 +11,6 @@
   "email": "contact@recoco.cafe",
   "_nav": "上のメニューとスマホのメニューの並び順。fabOnly はスマホのメニューだけに出す",
   "nav": [
-    { "label": "過ごし方ガイド", "href": "/guide/", "en": "GUIDE" },
     {
       "label": "お知らせ",
       "en": "NEWS",
@@ -52,7 +51,8 @@
       "en": "LOCATION & PRESS",
       "href": "/shooting/",
       "fabOnly": true
-    }
+    },
+    { "label": "過ごし方ガイド", "href": "/guide/", "en": "GUIDE" }
   ],
   "genres": {
     "announce": "お知らせ",
