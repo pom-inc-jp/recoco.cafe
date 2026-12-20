@@ -717,7 +717,12 @@ async function build() {
     }
     : { head: '', body: '' };
 
+  // 過ごし方ガイドのドリンク込み料金は現在の一般料金から算出する。
+  const guest = site.charge.rows.find(row => row.label === '一般');
+  const drink = menu.categories.flatMap(cat => cat.items).find(item => item.name === 'カフェラテ');
+  const guidePrices = guest.prices.map(price => (price + drink.price).toLocaleString('ja-JP'));
   const shared = {
+    guideGuest: { weekday: guidePrices[0], holiday: guidePrices[1] },
     site,
     gtm,
     eb: Object.fromEntries(['NEWS', 'ABOUT', 'HOW TO ENJOY', 'CHARGE', 'MENU', 'INFORMATION', 'COLLABORATION', 'GALLERY', 'VOICE', 'ACCESS', 'LOCATION & PRESS'].map((k) => [k.replace(/[^A-Z]/g, ''), eyebrow(k)])),
