@@ -24,9 +24,5 @@
 <link rel="alternate" type="application/rss+xml" title="{{site.name}} お知らせ" href="/feed.xml">
 {{{page.jsonld}}}
 <!-- 文字（読み込みを待たずに表示し、読み込み後に切り替わる） -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?{{{page.fonts}}}&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{{page.fonts}}}&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{{page.fonts}}}&display=swap"></noscript>
+{{> fonts}}
 <link rel="stylesheet" href="/assets/css/recoco.css?v={{build.version}}">

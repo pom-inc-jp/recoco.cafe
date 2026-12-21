@@ -796,6 +796,10 @@ async function build() {
       pagePartials = { ...partials, fab: partials.fab.replace(/<p class="fab-ig">.*?<\/p>/s, '') };
       ctx.chrome = { ...ctx.chrome, foot: guideFoot };
     }
+    // トップとガイドは必要な文字をまとめた自サイトの書体を使う。
+    if (urlPath === '/' || urlPath.startsWith('/guide/')) {
+      pagePartials = { ...pagePartials, fonts: partials.localFonts };
+    }
     const content = render(body, ctx, pagePartials, `pages/${rel}`);
     await writePage(urlPath, render(layouts.default, { ...ctx, content }, pagePartials, '_layouts/default.html'));
     if (!meta.noindex) sitemap.push({ loc: `${site.url}${urlPath}`, lastmod: new Date(t0).toISOString().slice(0, 10) });
