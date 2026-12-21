@@ -4,6 +4,9 @@
 
 最終更新：2026-12-21
 
+## トップ・ガイドのフォント
+src/assets/fonts の WOFF2 は公開ページとガイド原稿に使う文字を含む。未収録の文字は端末の書体で表示。文字追加時は原稿から文字集合を作り、@expo-google-fonts の同じウェイトの TTF を pyftsubset --no-hinting と wawoff2 で再圧縮する。ファイル名の版と src/assets/fonts/local-v1.css の参照、src/_partials/localFonts.html のCSSの版を合わせて更新し、OFL を残す。
+
 ## 過ごし方ガイド（第3版）
 
 第3版を /guide/ に追加。お知らせ・RSSとは別管理。記事内のリンクはサイト内のみ。人物の動きが伝わる短い無音動画を追加。動画は /guide-video-v3/ と /guide-video-v4/ に分けて配置。渋谷の著名人来店の記述は掲載確認まで保留。

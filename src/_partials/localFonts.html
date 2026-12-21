@@ -1,0 +1,16 @@
+<script>
+(() => {
+  function applyFonts() {
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = '/assets/fonts/local-v1.css';
+    document.head.append(sheet);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const images = [...document.querySelectorAll('img[fetchpriority="high"]')].slice(0, 2);
+    const loaded = Promise.all(images.map(img => img.decode().catch(() => {})));
+    Promise.race([loaded, new Promise(resolve => setTimeout(resolve, 1800))]).then(applyFonts);
+  }, {once:true});
+})();
+</script>
+<noscript><link rel="stylesheet" href="/assets/fonts/local-v1.css"></noscript>

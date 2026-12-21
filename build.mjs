@@ -796,7 +796,23 @@ async function build() {
       pagePartials = { ...partials, fab: partials.fab.replace(/<p class="fab-ig">.*?<\/p>/s, '') };
       ctx.chrome = { ...ctx.chrome, foot: guideFoot };
     }
-    const content = render(body, ctx, pagePartials, `pages/${rel}`);
+    // トップとガイドは必要な文字をまとめた自サイトの書体を使う。
+    if (urlPath === '/' || urlPath.startsWith('/guide/')) {
+      pagePartials = { ...pagePartials, fonts: partials.localFonts };
+    }
+    let content = render(body, ctx, pagePartials, `pages/${rel}`);
+    if (urlPath.startsWith('/guide/')) {
+      // 記事冒頭と一覧の先頭を優先し、下部の関連記事は近づいてから読み込む。
+      let count = 0;
+      content = content.replace(/<img\b[^>]*>/gi, tag => {
+        count++;
+        if (/\bfetchpriority=|\bloading="lazy"/i.test(tag)) return tag;
+        if (/\bloading="eager"/i.test(tag) || (urlPath === '/guide/' && count <= 2)) {
+          return tag.replace('<img ', '<img fetchpriority="high" ');
+        }
+        return tag.replace('<img ', '<img loading="lazy" ');
+      });
+    }
     await writePage(urlPath, render(layouts.default, { ...ctx, content }, pagePartials, '_layouts/default.html'));
     if (!meta.noindex) sitemap.push({ loc: `${site.url}${urlPath}`, lastmod: new Date(t0).toISOString().slice(0, 10) });
   }
