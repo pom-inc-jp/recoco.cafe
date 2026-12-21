@@ -5,7 +5,7 @@
 最終更新：2026-12-21
 
 ## トップ・ガイドのフォント
-src/assets/fonts の WOFF2 は公開ページとガイド原稿に使う文字を含む。未収録の文字は端末の書体で表示。文字追加時は原稿から文字集合を作り、@expo-google-fonts の同じウェイトの TTF を pyftsubset --no-hinting と wawoff2 で再圧縮する。ファイル名の版と src/_partials/localFonts.html を合わせて更新し、OFL を残す。
+src/assets/fonts の WOFF2 は公開ページとガイド原稿に使う文字を含む。未収録の文字は端末の書体で表示。文字追加時は原稿から文字集合を作り、@expo-google-fonts の同じウェイトの TTF を pyftsubset --no-hinting と wawoff2 で再圧縮する。ファイル名の版と src/assets/fonts/local-v1.css の参照、src/_partials/localFonts.html のCSSの版を合わせて更新し、OFL を残す。
 
 ## 過ごし方ガイド（第3版）
 
