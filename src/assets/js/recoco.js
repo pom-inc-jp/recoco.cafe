@@ -51,6 +51,7 @@
   // --- 1) レコードプレーヤーのメニュー ---
   var fab = document.querySelector('[data-fab]');
   if (fab) {
+    var guidePage = !!document.querySelector('.guide-page');
     var btn = fab.querySelector('.fab-btn');
     var sheet = fab.querySelector('.fab-sheet');
     var disc = fab.querySelector('.tt-disc');
@@ -76,7 +77,7 @@
       btn.setAttribute('aria-label', btn.getAttribute(open ? 'data-close-label' : 'data-open-label'));
     };
     onScrollFns.push(function (y) {
-      var p = Math.max(0, Math.min(1, (y - FROM) / (TO - FROM)));
+      var p = guidePage ? 1 : Math.max(0, Math.min(1, (y - FROM) / (TO - FROM)));
       fab.style.opacity = String(p);
       fab.style.visibility = p > 0 ? 'visible' : 'hidden';
       fab.style.transform = 'translateY(' + (-14 * (1 - p)).toFixed(1) + 'px)';
