@@ -215,3 +215,14 @@ html{scroll-behavior:smooth;scroll-padding-top:28px}
 @media(min-width:761px) and (max-width:850px){.recoco .gd .jump a{font-size:12px}}
 
 .recoco .gd{display:flow-root}
+
+/* 下北沢デート記事。縦位置のプレーヤーとテーブル上の食器を全体表示する。 */
+.gd .spread.listening-room,
+.gd .spread.record-break { align-items: center; }
+.gd .spread.listening-room > img,
+.gd .spread.record-break > img { height: auto; aspect-ratio: auto; object-fit: contain; }
+.gd .spread.record-break { grid-template-columns: 2fr 1fr; }
+@media (max-width: 760px) {
+  .gd .spread.listening-room { grid-template-columns: 2fr 1fr; }
+  .gd .spread.listening-room > img:first-child { grid-row: span 2; }
+}
