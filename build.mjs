@@ -737,6 +737,7 @@ async function build() {
 
   const sitemap = [];
   // 日本語と英語で変わる部分（ヘッダー・メニュー・フッター・トップの本文）
+  const guideFoot = `<dl class="foot-list"><div><dt>${esc(site.footer.ja.contact)}</dt><dd>${esc(site.email)}<span class="note">${esc(site.footer.noReserve)}</span></dd></div><div><dt>${esc(site.footer.ja.request)}</dt><dd><a href="/shooting/">${esc(site.footer.contact)}</a></dd></div></dl>`;
   const byLang = {
     ja: { chrome: chromeParts(site, 'ja'), t: homeParts(site, menu, news, t0, 'ja') },
     en: { chrome: chromeParts(site, 'en', news.some((n) => n.genre === 'announce' && n.titleEn)), t: homeParts(site, menu, news, t0, 'en') }
@@ -770,6 +771,9 @@ async function build() {
   }
 
   async function writePage(urlPath, html) {
+    if (urlPath.startsWith('/guide/') && /<a\b[^>]*\shref=["'](?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(html)) {
+      throw new Error(`${urlPath} に外部リンクが残っています`);
+    }
     const file = urlPath.endsWith('/') ? path.join(OUT, urlPath, 'index.html') : path.join(OUT, urlPath);
     await fs.mkdir(path.dirname(file), { recursive: true });
     // 日本語を文節の切れ目で改行させる（lib/phrase.mjs）
@@ -786,8 +790,14 @@ async function build() {
     const urlPath = meta.path || '/' + rel.replace(/index\.html$/, '');
     if (meta.cafeJsonLd) meta.jsonld = cafeJsonLd(site);
     const ctx = pageCtx(meta, urlPath);
-    const content = render(body, ctx, partials, `pages/${rel}`);
-    await writePage(urlPath, render(layouts.default, { ...ctx, content }, partials, '_layouts/default.html'));
+    // ガイドの共通メニューとフッターには店舗内のリンクだけを表示する。
+    let pagePartials = partials;
+    if (urlPath.startsWith('/guide/')) {
+      pagePartials = { ...partials, fab: partials.fab.replace(/<p class="fab-ig">.*?<\/p>/s, '') };
+      ctx.chrome = { ...ctx.chrome, foot: guideFoot };
+    }
+    const content = render(body, ctx, pagePartials, `pages/${rel}`);
+    await writePage(urlPath, render(layouts.default, { ...ctx, content }, pagePartials, '_layouts/default.html'));
     if (!meta.noindex) sitemap.push({ loc: `${site.url}${urlPath}`, lastmod: new Date(t0).toISOString().slice(0, 10) });
   }
 
