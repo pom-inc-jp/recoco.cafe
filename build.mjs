@@ -374,6 +374,7 @@ function homeParts(site, menu, news, today, lang) {
 </section>`;
   return {
     ui,
+    film: heroFilm(site.hero, lang),
     heroTitle: lines(pick(h, 'title', lang, 'トップの見出し'), lang),
     heroLead: lines(pick(h, 'lead', lang, 'トップの文章'), lang),
     heroBand: h.band.map(esc).join('<span class="gap"></span>'),
@@ -694,9 +695,35 @@ function chromeParts(site, lang, hasNewsEn = true) {
 // ---------------------------------------------------------------
 // 書き出し
 // ---------------------------------------------------------------
+function heroFilm(hero, lang) {
+  const clips = list => list.map(file => {
+    const m = hero.movies.find(movie => movie.file === file);
+    return { file, pos: m.pos, alt: pick(m, 'alt', lang, 'トップ動画') };
+  });
+  return JSON.stringify({
+    pc: clips(hero.moviesPc), phone: clips(hero.moviesPhone),
+    photoPos: hero.photoPosPhone, labels: pick(hero, 'controls', lang, '動画の操作')
+  });
+}
+
 async function build() {
   const t0 = Date.now();
   const site = await readJSON(path.join(SRC, '_data/site.json'));
+  const { movies, photoPosPhone, photos } = site.hero;
+  for (const key of ['moviesPc', 'moviesPhone']) {
+    const list = site.hero[key];
+    if (!Array.isArray(list) || !list.length || list.length % 3) throw new Error(`hero.${key} は3本単位で指定してください`);
+    for (const file of list) {
+      if (!movies.some(m => m.file === file)) throw new Error(`hero.${key} の ${file} が hero.movies にありません`);
+    }
+  }
+  if (photoPosPhone?.length !== (photos?.length ?? 1)) throw new Error('hero.photoPosPhone は写真の枚数に合わせてください');
+  for (const { file } of movies) {
+    for (const ext of ['mp4', 'jpg']) {
+      const src = `static/top-video-v1/${file}.${ext}`;
+      if (!fss.existsSync(path.join(SRC, src))) throw new Error(`トップの素材が見つかりません: src/${src}`);
+    }
+  }
   const menu = await readJSON(path.join(SRC, '_data/menu.json'));
   const news = await loadNews(site);
 
