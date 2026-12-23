@@ -185,6 +185,24 @@
   },
   "accessLead": "料金・メニュー・ご利用のルールは2店舗共通です。最新の営業情報は各店のInstagramでお知らせしています。",
   "hero": {
+    "controls": ["前へ", "一時停止", "次へ", "再生"],
+    "controlsEn": ["Previous", "Pause", "Next", "Play"],
+    "movies": [
+      {"file": "recoco-window", "alt": "窓辺の席でジャケットを広げてレコードを聴くふたり", "altEn": "Two guests listening to records with sleeves open by the window", "pos": "50% 40%"},
+      {"file": "recoco-red", "alt": "赤いレコードをプレーヤーにのせる手", "altEn": "Hands placing a red record on the player", "pos": "50% 60%"},
+      {"file": "recoco-jackets", "alt": "ジャケットの棚の前でレコードを選ぶふたり", "altEn": "Two guests choosing records in front of the sleeve shelves", "pos": "50% 50%"},
+      {"file": "recoco-green", "alt": "回る緑色のレコードと、開いたジャケット", "altEn": "A green record spinning beside an open sleeve", "pos": "50% 70%"},
+      {"file": "recoco-stairs", "alt": "ジャケットを手に階段を上がるふたり", "altEn": "Two guests walking up the stairs with record sleeves", "pos": "50% 50%"},
+      {"file": "recoco-night", "alt": "夕方の窓辺でレコードを聴くふたり", "altEn": "Two guests listening to records by the window in the evening", "pos": "50% 80%"},
+      {"file": "recoco-needle", "alt": "赤いレコードに針を落とす手", "altEn": "A hand lowering the needle onto a red record", "pos": "50% 60%"},
+      {"file": "recoco-pull", "alt": "ジャケットからレコードを取り出す手", "altEn": "A hand taking a record out of its sleeve", "pos": "50% 30%"},
+      {"file": "recoco-open", "alt": "プレーヤーの横でジャケットを開く人", "altEn": "Opening a record sleeve beside the player", "pos": "50% 0%"},
+      {"file": "recoco-steps", "alt": "ジャケットを手に階段を上がってくるふたり", "altEn": "Two guests coming up the stairs with record sleeves", "pos": "50% 60%"},
+      {"file": "recoco-lamp", "alt": "ランプの下で回るレコード", "altEn": "A record spinning under a lamp", "pos": "50% 80%"}
+    ],
+    "moviesPc": ["recoco-window", "recoco-red", "recoco-jackets", "recoco-green", "recoco-stairs", "recoco-night", "recoco-needle", "recoco-pull", "recoco-open"],
+    "moviesPhone": ["recoco-window", "recoco-needle", "recoco-jackets", "recoco-green", "recoco-open", "recoco-red", "recoco-night", "recoco-steps", "recoco-lamp"],
+    "photoPosPhone": ["25% 50%", "50% 50%", "48% 50%", "25% 50%", "25% 50%", "88% 50%", "34% 50%", "47% 50%", "85% 50%", "15% 50%"],
     "title": [
       "アナログレコードを",
       "聴きながら、",

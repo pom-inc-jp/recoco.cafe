@@ -4,6 +4,10 @@
 
 最終更新：2026-12-23
 
+## トップの動画
+
+日英で、いまの写真10枚と縦の動画を交互に見せる。動画は `src/static/top-video-v1/`（mp4 と同じ名前の jpg）、説明と位置は `site.json` の `hero.movies`、並びは PC が `moviesPc`（3本で1組）、スマホが `moviesPhone`（写真1枚のあとに1本ずつ3回）。繰り返さず、動画が終わると次へ進むので、PC の同じ組の3本は長さをそろえる。動画を替えるときは、置き場の名前の番号も上げる（公開フォルダの mp4 入りのフォルダは上書きされないため）。
+
 ## トップ・ガイドのフォント
 src/assets/fonts の WOFF2 は公開ページとガイド原稿に使う文字を含む。未収録の文字は端末の書体で表示。文字追加時は原稿から文字集合を作り、@expo-google-fonts の同じウェイトの TTF を pyftsubset --no-hinting と wawoff2 で再圧縮する。ファイル名の版と src/assets/fonts/local-v1.css の参照、src/_partials/localFonts.html のCSSの版を合わせて更新し、OFL を残す。
 

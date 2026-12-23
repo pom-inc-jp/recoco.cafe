@@ -134,11 +134,14 @@
       var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
       sx = null;
       if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-      slides.classList.add('is-quick');
-      clearTimeout(quickTimer);
-      quickTimer = setTimeout(function () { slides.classList.remove('is-quick'); }, 700);
-      showHero(cur + (dx < 0 ? 1 : -1));
-      tick = 0;
+      if (slides.movieStep) slides.movieStep(dx < 0 ? 1 : -1);
+      else {
+        slides.classList.add('is-quick');
+        clearTimeout(quickTimer);
+        quickTimer = setTimeout(function () { slides.classList.remove('is-quick'); }, 700);
+        showHero(cur + (dx < 0 ? 1 : -1));
+        tick = 0;
+      }
       (window.dataLayer = window.dataLayer || []).push({ event: 'click_cta', cta_name: 'hero_swipe', cta_label: dx < 0 ? 'next' : 'prev', cta_place: 'hero', cta_url: '', cta_store: 'recoco' });
     }, { passive: true });
     // 3秒ごとに1回動かす。トップの写真は2回に1回（約6秒ごと）、ABOUT の2枠は交互に
@@ -148,7 +151,7 @@
       window.setInterval(function () {
         if (document.hidden) return;
         tick++;
-        if (tick % 2 === 0) showHero(cur + 1);
+        if (!slides.movieStep && tick % 2 === 0) showHero(cur + 1);
         var f = tick % 2 === 1 ? 0 : 1;
         if (frames[f]) {
           var imgs = frames[f].querySelectorAll('img');
