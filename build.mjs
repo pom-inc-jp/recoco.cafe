@@ -748,7 +748,12 @@ async function build() {
   const guest = site.charge.rows.find(row => row.label === '一般');
   const drink = menu.categories.flatMap(cat => cat.items).find(item => item.name === 'カフェラテ');
   const guidePrices = guest.prices.map(price => (price + drink.price).toLocaleString('ja-JP'));
+  // 過ごし方ガイドの期間限定の案内（年末年始など）。期限を過ぎたら出さない。
+  const gn = site.guideNotice;
+  const guideNotice = gn && t0 < new Date(`${gn.until}T23:59:59+09:00`).getTime()
+    ? `<div><dt>${esc(gn.label)}</dt><dd>${esc(gn.text)}</dd></div>` : '';
   const shared = {
+    guideNotice,
     guideGuest: { weekday: guidePrices[0], holiday: guidePrices[1] },
     site,
     gtm,

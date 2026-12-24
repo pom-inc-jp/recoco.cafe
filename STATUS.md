@@ -2,14 +2,16 @@
 
 新しいチャットで作業を始めるときは、まずこのファイルを読む。作業が終わったら、この表を最新に書き換える。
 
-最終更新：2026-12-24
+最終更新：2026-12-25
 
 ## トップの動画
 
 日英で、いまの写真10枚と縦の動画を交互に見せる。動画は `src/static/top-video-v1/`（mp4 と同じ名前の jpg）、説明と位置は `site.json` の `hero.movies`、並びは PC が `moviesPc`（3本で1組）、スマホが `moviesPhone`（写真1枚のあとに1本ずつ3回）。繰り返さず、動画が終わると次へ進むので、PC の同じ組の3本は長さをそろえる。動画を替えるときは、置き場の名前の番号も上げる（公開フォルダの mp4 入りのフォルダは上書きされないため）。
 
 ## トップ・ガイドのフォント
-src/assets/fonts の WOFF2 は公開ページとガイド原稿に使う文字を含む。未収録の文字は端末の書体で表示。文字追加時は原稿から文字集合を作り、@expo-google-fonts の同じウェイトの TTF を pyftsubset --no-hinting と wawoff2 で再圧縮する。ファイル名の版と src/assets/fonts/local-v1.css の参照、src/_partials/localFonts.html のCSSの版を合わせて更新し、OFL を残す。
+src/assets/fonts の WOFF2 は公開ページとガイド原稿に使う文字を含む。未収録の文字は端末の書体で表示。文字追加時は原稿から文字集合を作り、@expo-google-fonts の同じウェイトの TTF を pyftsubset --no-hinting と wawoff2 で再圧縮する。ファイル名の版と src/assets/fonts/local-v2.css の参照、src/_partials/localFonts.html のCSSの版を合わせて更新し、OFL を残す。
+
+2026-12-25　確認用のガイド8記事＋追加2記事（shibuya-or-shimokitazawa、shibuya-student）を見直し（draft/cafe-guides-v4、未公開）。公開中の記事と重なっていた写真を差し替え（新しい切り出しは /guide-photo-v6/）、年末年始の案内を追加（site.json の guideNotice。until の日を過ぎると自動で消える）、書体に足りない文字を足して v2 に更新。料金を本文に直接書いている記事（shibuya-date-budget・shibuya-student・下北沢のLINE会員の例）は、料金を変えたら本文も直す。公開は川浦さんの確認後。
 
 2026-12-21　来店前の疑問に答えるガイドを確認用に追加（shibuya-date-budget、shimokitazawa-record-shopping）。本番への移行は記事と一覧の差分のみ。公開時に料金・利用条件を再確認し、最新のmainの表示速度対策を維持する。
 
