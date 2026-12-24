@@ -2,6 +2,24 @@
   "_説明": "お知らせ。書き方は README の「お知らせの書き方」。body がある記事だけ記事ページ（/news/id/）を作る。body がない記事は一覧に見出しだけを出す。英語ページ（/en/）には、genre が announce で titleEn がある記事だけを出す（bodyEn に1〜2行の説明を書ける）",
   "items": [
     {
+      "id": "20261224-special-period",
+      "date": "2026-12-24",
+      "store": "recoco",
+      "genre": "announce",
+      "title": "RECOCO渋谷・下北沢 特別営業期間のお知らせ 2026冬",
+      "titleEn": "RECOCO Shibuya & Shimokitazawa: Special Holiday Hours (Winter Break)",
+      "description": "2026年12月24日（木）〜12月28日（月）は、RECOCO渋谷・RECOCO下北沢の特別営業期間（冬休み期間）です。チャージ料金は土日祝日料金と同額となります。",
+      "body": [
+        { "type": "h2", "text": "特別営業期間（冬休み期間）" },
+        "2026年12月24日（木）〜12月28日（月）",
+        "※チャージ料金は土日祝日料金と同額となります。"
+      ],
+      "bodyEn": [
+        "Thursday, December 24 – Monday, December 28, 2026",
+        "*Weekend and holiday cover charge rates apply during this period."
+      ]
+    },
+    {
       "id": "20261126-shibuya-short-hours",
       "date": "2026-11-26",
       "store": "recoco",

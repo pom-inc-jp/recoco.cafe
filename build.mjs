@@ -374,6 +374,7 @@ function homeParts(site, menu, news, today, lang) {
 </section>`;
   return {
     ui,
+    film: heroFilm(site.hero, lang),
     heroTitle: lines(pick(h, 'title', lang, 'トップの見出し'), lang),
     heroLead: lines(pick(h, 'lead', lang, 'トップの文章'), lang),
     heroBand: h.band.map(esc).join('<span class="gap"></span>'),
@@ -694,9 +695,35 @@ function chromeParts(site, lang, hasNewsEn = true) {
 // ---------------------------------------------------------------
 // 書き出し
 // ---------------------------------------------------------------
+function heroFilm(hero, lang) {
+  const clips = list => list.map(file => {
+    const m = hero.movies.find(movie => movie.file === file);
+    return { file, pos: m.pos, alt: pick(m, 'alt', lang, 'トップ動画') };
+  });
+  return JSON.stringify({
+    pc: clips(hero.moviesPc), phone: clips(hero.moviesPhone),
+    photoPos: hero.photoPosPhone, labels: pick(hero, 'controls', lang, '動画の操作')
+  });
+}
+
 async function build() {
   const t0 = Date.now();
   const site = await readJSON(path.join(SRC, '_data/site.json'));
+  const { movies, photoPosPhone, photos } = site.hero;
+  for (const key of ['moviesPc', 'moviesPhone']) {
+    const list = site.hero[key];
+    if (!Array.isArray(list) || !list.length || list.length % 3) throw new Error(`hero.${key} は3本単位で指定してください`);
+    for (const file of list) {
+      if (!movies.some(m => m.file === file)) throw new Error(`hero.${key} の ${file} が hero.movies にありません`);
+    }
+  }
+  if (photoPosPhone?.length !== (photos?.length ?? 1)) throw new Error('hero.photoPosPhone は写真の枚数に合わせてください');
+  for (const { file } of movies) {
+    for (const ext of ['mp4', 'jpg']) {
+      const src = `static/top-video-v1/${file}.${ext}`;
+      if (!fss.existsSync(path.join(SRC, src))) throw new Error(`トップの素材が見つかりません: src/${src}`);
+    }
+  }
   const menu = await readJSON(path.join(SRC, '_data/menu.json'));
   const news = await loadNews(site);
 
@@ -796,7 +823,23 @@ async function build() {
       pagePartials = { ...partials, fab: partials.fab.replace(/<p class="fab-ig">.*?<\/p>/s, '') };
       ctx.chrome = { ...ctx.chrome, foot: guideFoot };
     }
-    const content = render(body, ctx, pagePartials, `pages/${rel}`);
+    // トップとガイドは必要な文字をまとめた自サイトの書体を使う。
+    if (urlPath === '/' || urlPath.startsWith('/guide/')) {
+      pagePartials = { ...pagePartials, fonts: partials.localFonts };
+    }
+    let content = render(body, ctx, pagePartials, `pages/${rel}`);
+    if (urlPath.startsWith('/guide/')) {
+      // 記事冒頭と一覧の先頭を優先し、下部の関連記事は近づいてから読み込む。
+      let count = 0;
+      content = content.replace(/<img\b[^>]*>/gi, tag => {
+        count++;
+        if (/\bfetchpriority=|\bloading="lazy"/i.test(tag)) return tag;
+        if (/\bloading="eager"/i.test(tag) || (urlPath === '/guide/' && count <= 2)) {
+          return tag.replace('<img ', '<img fetchpriority="high" ');
+        }
+        return tag.replace('<img ', '<img loading="lazy" ');
+      });
+    }
     await writePage(urlPath, render(layouts.default, { ...ctx, content }, pagePartials, '_layouts/default.html'));
     if (!meta.noindex) sitemap.push({ loc: `${site.url}${urlPath}`, lastmod: new Date(t0).toISOString().slice(0, 10) });
   }
