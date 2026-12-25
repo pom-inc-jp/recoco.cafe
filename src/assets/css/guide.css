@@ -247,3 +247,29 @@ html{scroll-behavior:smooth;scroll-padding-top:28px}
 .gd .widePhoto img{height:auto;border-radius:var(--edge)}
 .gd .wideFilm .feature{aspect-ratio:16/9;overflow:hidden;border-radius:var(--edge)}
 .gd .unit:has(.widePhoto) .text{margin-inline:auto}
+
+/* 営業日のお知らせ（lib/guide-notice.mjs が期間中だけ差し込む） */
+.gd .gnotice{border:1px solid var(--mark);border-radius:14px;padding:4px 20px;margin:0 0 26px;background:var(--card,#fff)}
+.gd .gnotice p{display:flex;gap:16px;align-items:baseline;padding:11px 0;margin:0;font-size:15px;line-height:1.75}
+.gd .gnotice p+p{border-top:1px solid var(--gline)}
+.gd .gnotice b{flex:0 0 7em;color:var(--mark)}
+.gd .gnotice a{margin-left:.7em;text-decoration:underline;text-underline-offset:.22em;white-space:nowrap}
+@media(max-width:760px){.gd .gnotice{padding:3px 15px;margin-bottom:20px}.gd .gnotice p{display:block;font-size:14px;padding:9px 0}.gd .gnotice b{display:block}}
+
+/* 2店舗をくらべる記事 */
+.gd .versus{width:100%;max-width:760px;margin:0 auto 64px;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.7}
+.gd .versus caption{font-weight:700;font-size:18px;text-align:left;padding-bottom:12px}
+.gd .versus th,.gd .versus td{padding:13px 12px;border-bottom:1px solid var(--gline);text-align:left;vertical-align:top}
+.gd .versus tr>:first-child{width:5.6em;padding-left:0;font-size:14px;white-space:nowrap}
+.gd .versus thead th{color:#fff;background:var(--green);text-align:center;border:0;border-radius:12px 12px 0 0}
+.gd .versus thead th+th{background:var(--red)}
+.gd .versus thead td{border:0}
+.gd .versus tbody td:nth-child(2){background:var(--card)}
+.gd .duo{max-width:670px;margin:12px auto 0}
+.gd .picks{max-width:670px;margin:0 auto;border-top:1px solid var(--gline)}
+.gd .picks>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--gline)}
+.gd .picks dt{font-weight:500;font-size:16px}
+.gd .picks dd{flex:none;color:#fff;font-weight:700;font-size:14px;border-radius:99px;padding:5px 16px;background:var(--green)}
+.gd .picks dd.r{background:var(--red)}
+@media(max-width:760px){.gd .versus{font-size:14px;margin-bottom:46px}.gd .versus th,.gd .versus td{padding:11px 9px}.gd .versus tr>:first-child{width:4.6em;font-size:13px}.gd .picks>div{gap:10px}.gd .picks dt{font-size:14px;line-height:1.6}.gd .picks dd{font-size:13px;padding:4px 12px}}
+@media(min-width:761px){.gd .jump.four{gap:14px}.gd .jump.four a{font-size:13px;align-items:flex-start}}

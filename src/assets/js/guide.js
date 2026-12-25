@@ -1,3 +1,5 @@
+// 期限を過ぎた営業日のお知らせを消す（毎日の書き出しが遅れたときの備え）
+document.querySelectorAll('[data-until]').forEach(el=>{if(Date.now()>Date.parse(el.dataset.until+'T23:59:59+09:00')){const p=el.parentNode;el.remove();if(p.matches('.gnotice')&&!p.children.length)p.remove()}})
 document.querySelectorAll('.feature').forEach(el=>{
  const v=el.querySelector('video'),b=el.querySelector('button');let stopped=false
  const sync=()=>{b.textContent=v.paused?'▶':'Ⅱ';b.setAttribute('aria-label',v.paused?'動画を再生':'動画を一時停止')}

@@ -26,6 +26,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { addPhraseBreaks } from './lib/phrase.mjs';
+import { takeNotices, putNotices } from './lib/guide-notice.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
@@ -748,12 +749,9 @@ async function build() {
   const guest = site.charge.rows.find(row => row.label === '一般');
   const drink = menu.categories.flatMap(cat => cat.items).find(item => item.name === 'カフェラテ');
   const guidePrices = guest.prices.map(price => (price + drink.price).toLocaleString('ja-JP'));
-  // 過ごし方ガイドの期間限定の案内（年末年始など）。期限を過ぎたら出さない。
-  const gn = site.guideNotice;
-  const guideNotice = gn && t0 < new Date(`${gn.until}T23:59:59+09:00`).getTime()
-    ? `<div><dt>${esc(gn.label)}</dt><dd>${esc(gn.text)}</dd></div>` : '';
+  // 営業日のお知らせを、期間中だけ過ごし方ガイドの冒頭に出す（lib/guide-notice.mjs）
+  const notices = takeNotices(news, t0, site.stores.map((s) => s.id));
   const shared = {
-    guideNotice,
     guideGuest: { weekday: guidePrices[0], holiday: guidePrices[1] },
     site,
     gtm,
@@ -834,6 +832,7 @@ async function build() {
     }
     let content = render(body, ctx, pagePartials, `pages/${rel}`);
     if (urlPath.startsWith('/guide/')) {
+      content = putNotices(content, notices, esc);
       // 記事冒頭と一覧の先頭を優先し、下部の関連記事は近づいてから読み込む。
       let count = 0;
       content = content.replace(/<img\b[^>]*>/gi, tag => {
