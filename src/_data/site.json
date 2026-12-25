@@ -110,7 +110,7 @@
       "holidayEn": "New Year holidays only",
       "parkingEn": "None (large coin-operated car park nearby)",
       "privateRoom": {
-        "_説明": "トップの ABOUT の下に出す、渋谷店の個室の案内。photo に写真（photos のファイル名と alt）を書くと左に写真の枠が出る。料金の金額は書かない",
+        "_説明": "トップの ABOUT の下に出す、渋谷店の個室の案内。photos に写真（photos のファイル名・alt・見せる位置 pos）を3枚まで書くと写真の枠が出る（1枚目を大きく、2・3枚目をその下に並べる）。料金の金額は書かない",
         "lead": "渋谷店だけ",
         "title": [
           "特別な個室で、",
@@ -127,7 +127,11 @@
         "bodyEn": "RECOCO Shibuya has a private room where you can enjoy records without worrying about anyone else. Come as a pair or with a group of friends.",
         "noteEn": "An extra fee applies to the private room, in addition to the regular charge.",
         "buttonEn": "Getting to the Shibuya shop",
-        "photo": null
+        "photos": [
+          { "file": "shibuya-room-sofa", "alt": "ソファと木のテーブルに、レコードプレーヤーが2台並ぶ渋谷店の個室", "altEn": "The private room at the Shibuya shop, with a sofa and two record players", "pos": "50% 50%" },
+          { "file": "shibuya-room-gramophone", "alt": "ステンドグラスのランプと、ラッパのついたプレーヤー", "altEn": "A stained-glass lamp and a player with a horn", "pos": "42% 50%" },
+          { "file": "shibuya-room-headphones", "alt": "白いレコードプレーヤーと白いヘッドホン", "altEn": "A white record player with white headphones", "pos": "70% 50%" }
+        ]
       }
     },
     {

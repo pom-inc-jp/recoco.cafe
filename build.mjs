@@ -305,13 +305,15 @@ function storeBlocks(site, lang) {
   }).join('\n      ');
 }
 
-// 渋谷店の個室の案内（ABOUT の下）。写真（privateRoom.photo）があるときだけ左に写真を出す
+// 渋谷店の個室の案内（ABOUT の下）。写真（privateRoom.photos）があるときだけ、1枚目を大きく、2・3枚目をその下に出す
 function privateRoomBand(site, lang) {
   const s = site.stores.find((x) => x.privateRoom);
   if (!s) return '';
   const r = s.privateRoom;
   const w = '個室の案内';
-  const pic = r.photo ? `<div class="room-photo">${img(r.photo, '(max-width: 760px) 100vw, 420px', { alt: altOf(r.photo, lang) })}</div>` : '';
+  const shots = r.photos || [];
+  if (shots.length > 3) throw new Error('privateRoom.photos は3枚まで');
+  const pic = shots.length ? `<div class="room-photos n${shots.length}">${shots.map((p, i) => img(p, i ? '(max-width: 760px) 45vw, 230px' : '(max-width: 760px) 92vw, 470px', { alt: altOf(p, lang), attrs: p.pos ? ` style="object-position:${esc(p.pos)}"` : '' })).join('')}</div>` : '';
   return `<div class="room${pic ? ' has-photo' : ''}">
     ${pic}<div class="room-text">
       <p class="pill">${esc(pick(r, 'lead', lang, w))}</p>
@@ -727,6 +729,8 @@ async function build() {
   }
   const menu = await readJSON(path.join(SRC, '_data/menu.json'));
   const news = await loadNews(site);
+  // 営業日のお知らせを、期間中だけ過ごし方ガイドの冒頭に出す（lib/guide-notice.mjs）
+  const notices = takeNotices(news, t0, site.stores.map((s) => s.id));
 
   const partials = {};
   for (const f of await fs.readdir(path.join(SRC, '_partials'))) partials[path.basename(f, '.html')] = await fs.readFile(path.join(SRC, '_partials', f), 'utf8');
@@ -749,8 +753,6 @@ async function build() {
   const guest = site.charge.rows.find(row => row.label === '一般');
   const drink = menu.categories.flatMap(cat => cat.items).find(item => item.name === 'カフェラテ');
   const guidePrices = guest.prices.map(price => (price + drink.price).toLocaleString('ja-JP'));
-  // 営業日のお知らせを、期間中だけ過ごし方ガイドの冒頭に出す（lib/guide-notice.mjs）
-  const notices = takeNotices(news, t0, site.stores.map((s) => s.id));
   const shared = {
     guideGuest: { weekday: guidePrices[0], holiday: guidePrices[1] },
     site,

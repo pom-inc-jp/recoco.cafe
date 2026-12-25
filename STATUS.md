@@ -11,7 +11,7 @@
 ## トップ・ガイドのフォント
 src/assets/fonts の WOFF2 は公開ページとガイド原稿に使う文字を含む。未収録の文字は端末の書体で表示。文字追加時は原稿から文字集合を作り、@expo-google-fonts の同じウェイトの TTF を pyftsubset --no-hinting と wawoff2 で再圧縮する。ファイル名の版と src/assets/fonts/local-v2.css の参照、src/_partials/localFonts.html のCSSの版を合わせて更新し、OFL を残す。
 
-2026-12-25　確認用のガイド8記事＋追加2記事（shibuya-or-shimokitazawa、shibuya-student）を見直し（draft/cafe-guides-v4、未公開）。公開中の記事と重なっていた写真を差し替え（新しい切り出しは /guide-photo-v6/）、営業日のお知らせを期間限定でガイドの冒頭に出すしくみを追加（news.json の guide。書き方は README。公開中の記事にも出る）、書体に足りない文字を足して v2 に更新。料金を本文に直接書いている記事（shibuya-date-budget・shibuya-student・下北沢のLINE会員の例）は、料金を変えたら本文も直す。shibuya-or-shimokitazawa は渋谷店の個室の写真（12月撮影）を入れて書き直し。写真・動画の右クリック・長押し・ドラッグでの保存メニューを出さない設定を全ページに追加（画面の写しなどは防げない）。トップの最初の動画を recoco-window から recoco-cake に差し替え、置き場を /top-video-v2/ に変更（recoco-window.jpg は雨の日の記事で使用中）。公開は川浦さんの確認後。
+2026-12-25　確認用のガイド8記事＋追加2記事（shibuya-or-shimokitazawa、shibuya-student）を見直し（draft/cafe-guides-v4、未公開）。公開中の記事と重なっていた写真を差し替え（新しい切り出しは /guide-photo-v6/）、営業日のお知らせのしくみ（news.json の guide。書き方は README）は 2026-12-25 に公開済み、書体に足りない文字を足して v2 に更新。料金を本文に直接書いている記事（shibuya-date-budget・shibuya-student・下北沢のLINE会員の例）は、料金を変えたら本文も直す。shibuya-or-shimokitazawa は渋谷店の個室の写真（12月撮影）を入れて書き直し。写真・動画の右クリック・長押し・ドラッグでの保存メニューを出さない設定を全ページに追加（画面の写しなどは防げない）。トップの最初の動画を recoco-window から recoco-cake に差し替え、置き場を /top-video-v2/ に変更（recoco-window.jpg は雨の日の記事で使用中）。トップの個室の案内に写真3枚を追加（site.json の privateRoom.photos）。公開は川浦さんの確認後。
 
 2026-12-21　来店前の疑問に答えるガイドを確認用に追加（shibuya-date-budget、shimokitazawa-record-shopping）。本番への移行は記事と一覧の差分のみ。公開時に料金・利用条件を再確認し、最新のmainの表示速度対策を維持する。
 
