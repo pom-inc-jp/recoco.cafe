@@ -703,7 +703,7 @@ html.lb-open { overflow: hidden; }
   .store-photos img, .store-photos img.main { flex: 0 0 78%; aspect-ratio: 3 / 2; scroll-snap-align: start; border-radius: 8px; }
   .hero:has(.slides.film) ~ #access .store-photos img { min-width: min(78vw, 100%); }
   .store-map { display: none; }
-  .store-head { gap: 8px; padding: 10px 14px; }
+  .store-head { flex-wrap: wrap; gap: 2px 8px; padding: 10px 14px; }
   .store-head h3 { font-size: 18px; white-space: nowrap; gap: 8px; }
   .store-head .en { font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
   /* 個室の案内：写真を上に、文章を下に積む */
