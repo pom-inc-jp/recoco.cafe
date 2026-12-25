@@ -251,3 +251,8 @@ html{scroll-behavior:smooth;scroll-padding-top:28px}
 .gd .gnotice .nb{white-space:nowrap}
 .gd .gnotice a{display:inline-block;margin-left:.7em;text-decoration:underline;text-underline-offset:.22em;white-space:nowrap}
 @media(max-width:760px){.gd .gnotice{padding:2px 14px;margin-bottom:18px;border-radius:12px}.gd .gnotice p{display:block;font-size:14px;line-height:1.7;padding:9px 0}.gd .gnotice b{margin-right:.8em}.gd .gnotice a{margin-left:.5em;padding:4px 0}}
+
+.gd .widePhoto{max-width:670px;margin:auto}
+.gd .widePhoto img{height:auto;border-radius:var(--edge)}
+.gd .wideFilm .feature{aspect-ratio:16/9;overflow:hidden;border-radius:var(--edge)}
+.gd .unit:has(.widePhoto) .text{margin-inline:auto}
