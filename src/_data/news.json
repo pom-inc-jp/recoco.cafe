@@ -9,6 +9,9 @@
       "title": "RECOCO渋谷・下北沢 特別営業期間のお知らせ 2026冬",
       "titleEn": "RECOCO Shibuya & Shimokitazawa: Special Holiday Hours (Winter Break)",
       "description": "2026年12月24日（木）〜12月28日（月）は、RECOCO渋谷・RECOCO下北沢の特別営業期間（冬休み期間）です。チャージ料金は土日祝日料金と同額となります。",
+      "guide": [
+        { "from": "2026-12-24", "until": "2026-12-28", "label": "年末の料金", "text": "12月28日（月）までは、平日も土日祝日と同じ料金です。" }
+      ],
       "body": [
         { "type": "h2", "text": "特別営業期間（冬休み期間）" },
         "2026年12月24日（木）〜12月28日（月）",
@@ -46,6 +49,10 @@
       "genre": "announce",
       "title": "RECOCO渋谷・下北沢 年末年始休業のお知らせ",
       "titleEn": "RECOCO Shibuya & Shimokitazawa: New Year Holiday Closure",
+      "guide": [
+        { "from": "2026-12-24", "until": "2026-12-28", "label": "年末年始", "text": "12月29日（火）〜1月3日（日）はお休みします。1月4日（月）11時から営業します。" },
+        { "from": "2026-12-29", "until": "2027-01-03", "label": "お休み中です", "text": "1月3日（日）まで年末年始のお休みをいただいています。1月4日（月）11時から営業します。" }
+      ],
       "body": [
         "誠に勝手ながら、RECOCO渋谷・RECOCO下北沢は下記の期間を年末年始休業とさせていただきます。",
         { "type": "h2", "text": "年末年始休業日" },
