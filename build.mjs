@@ -721,7 +721,7 @@ async function build() {
   if (photoPosPhone?.length !== (photos?.length ?? 1)) throw new Error('hero.photoPosPhone は写真の枚数に合わせてください');
   for (const { file } of movies) {
     for (const ext of ['mp4', 'jpg']) {
-      const src = `static/top-video-v1/${file}.${ext}`;
+      const src = `static/top-video-v2/${file}.${ext}`;
       if (!fss.existsSync(path.join(SRC, src))) throw new Error(`トップの素材が見つかりません: src/${src}`);
     }
   }

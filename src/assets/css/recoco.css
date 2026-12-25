@@ -738,3 +738,7 @@ html.lb-open { overflow: hidden; }
 
 /* メニューのカード：とても狭い画面では品名を少し小さくして、語の途中で折り返さないようにする */
 @media (max-width: 360px) { .menu-cards b { font-size: 11.5px; letter-spacing: 0; } }
+
+/* 写真・動画の保存メニューを出さない（スマホの長押し・ドラッグ）。右クリックは js 側 */
+img,video{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+a:has(img),a:has(video){-webkit-touch-callout:none}

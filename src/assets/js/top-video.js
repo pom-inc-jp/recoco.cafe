@@ -93,7 +93,7 @@
       img.alt = m.alt;
       img.style.objectPosition = m.pos;
       img.fetchPriority = 'low';
-      img.dataset.url = '/top-video-v1/' + m.file + '.jpg';
+      img.dataset.url = '/top-video-v2/' + m.file + '.jpg';
       scene.append(img);
       return img;
     });

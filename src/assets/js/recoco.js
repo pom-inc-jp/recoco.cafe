@@ -324,3 +324,15 @@
     (window.dataLayer = window.dataLayer || []).push({ event: 'click_cta', cta_name: name, cta_label: label, cta_place: placeOf(el), cta_url: (el.href || '').split('?')[0], cta_store: storeOf(el) });
   });
 })();
+
+// --- 写真・動画を保存しにくくする（右クリック・長押し・ドラッグの保存メニューを出さない） ---
+// 画面の写しや開発者向けの機能までは防げない
+(function () {
+  var isMedia = function (e) {
+    var t = e.target;
+    if (t.closest && t.closest('img, video, picture')) return true;
+    return !!(e.clientX || e.clientY) && document.elementsFromPoint(e.clientX, e.clientY).some(function (el) { return el.matches('img, video'); });
+  };
+  document.addEventListener('contextmenu', function (e) { if (isMedia(e)) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('img, video, a') && (e.target.matches('img, video') || e.target.querySelector('img, video'))) e.preventDefault(); });
+})();
